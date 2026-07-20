@@ -1,4 +1,4 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
 import java.time.Duration
 import java.time.Instant

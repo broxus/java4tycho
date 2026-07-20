@@ -1,4 +1,4 @@
 [bindings.kotlin]
-package_name = "com.broxus.tycho.internal.ffi"
-cdylib_name = "java4tycho_native"
+package_name = "com.broxus.nekoton.internal.ffi"
+cdylib_name = "nekoton_kotlin_native"
 generate_immutable_records = true

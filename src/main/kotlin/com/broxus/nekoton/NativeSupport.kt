@@ -1,7 +1,7 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
-import com.broxus.tycho.internal.ffi.NativeException
-import com.broxus.tycho.internal.ffi.uniffiEnsureInitialized
+import com.broxus.nekoton.internal.ffi.NativeException
+import com.broxus.nekoton.internal.ffi.uniffiEnsureInitialized
 import java.math.BigInteger
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -12,7 +12,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.ThreadFactory
 
 internal object NativeSupport {
-    private const val COMPONENT = "java4tycho_native"
+    private const val COMPONENT = "nekoton_kotlin_native"
     private const val OVERRIDE_PROPERTY = "uniffi.component.$COMPONENT.libraryOverride"
 
     @Volatile
@@ -35,25 +35,25 @@ internal object NativeSupport {
             System.getProperty("os.name").startsWith("Mac", ignoreCase = true) -> "macos"
             System.getProperty("os.name").startsWith("Linux", ignoreCase = true) -> "linux"
             System.getProperty("os.name").startsWith("Windows", ignoreCase = true) -> "windows"
-            else -> throw TychoException("Unsupported operating system: ${System.getProperty("os.name")}")
+            else -> throw NekotonException("Unsupported operating system: ${System.getProperty("os.name")}")
         }
         val arch = when (System.getProperty("os.arch").lowercase(Locale.ROOT)) {
             "aarch64", "arm64" -> "aarch64"
             "amd64", "x86_64" -> "x86_64"
-            else -> throw TychoException("Unsupported architecture: ${System.getProperty("os.arch")}")
+            else -> throw NekotonException("Unsupported architecture: ${System.getProperty("os.arch")}")
         }
         val file = when (os) {
-            "macos" -> "libjava4tycho_native.dylib"
-            "linux" -> "libjava4tycho_native.so"
-            "windows" -> "java4tycho_native.dll"
+            "macos" -> "libnekoton_kotlin_native.dylib"
+            "linux" -> "libnekoton_kotlin_native.so"
+            "windows" -> "nekoton_kotlin_native.dll"
             else -> error("unreachable")
         }
         val resource = "/META-INF/native/$os-$arch/$file"
         val input = NativeSupport::class.java.getResourceAsStream(resource)
-            ?: throw TychoException(
-                "Native library $resource is not on the classpath; add the matching java4tycho native classifier",
+            ?: throw NekotonException(
+                "Native library $resource is not on the classpath; add the matching nekoton-kotlin native classifier",
             )
-        val directory = Files.createTempDirectory("java4tycho-")
+        val directory = Files.createTempDirectory("nekoton-kotlin-")
         val target = directory.resolve(file)
         input.use { Files.copy(it, target, StandardCopyOption.REPLACE_EXISTING) }
         target.toFile().deleteOnExit()
@@ -65,7 +65,7 @@ internal object NativeSupport {
 internal object NativeCalls {
     private val executor: ExecutorService = Executors.newCachedThreadPool(
         ThreadFactory { runnable ->
-            Thread(runnable, "java4tycho-native").apply { isDaemon = true }
+            Thread(runnable, "nekoton-kotlin-native").apply { isDaemon = true }
         },
     )
 
@@ -78,7 +78,7 @@ internal object NativeCalls {
                 is NativeException.InvalidInput -> exception.reason
                 is NativeException.OperationFailed -> exception.reason
             }
-            throw TychoException(reason, exception)
+            throw NekotonException(reason, exception)
         }
     }
 

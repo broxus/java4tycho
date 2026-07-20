@@ -7,7 +7,7 @@ plugins {
     `maven-publish`
 }
 
-group = "com.broxus.tycho"
+group = "com.broxus"
 version = "0.1.0-SNAPSHOT"
 
 repositories {
@@ -57,9 +57,9 @@ val hostArch = when (System.getProperty("os.arch")) {
     else -> error("Unsupported host architecture: ${System.getProperty("os.arch")}")
 }
 val nativeFileName = when (hostOs) {
-    "macos" -> "libjava4tycho_native.dylib"
-    "linux" -> "libjava4tycho_native.so"
-    "windows" -> "java4tycho_native.dll"
+    "macos" -> "libnekoton_kotlin_native.dylib"
+    "linux" -> "libnekoton_kotlin_native.so"
+    "windows" -> "nekoton_kotlin_native.dll"
     else -> error("Unsupported host OS: $hostOs")
 }
 val nativeLibrary = nativeDebugTarget.file(nativeFileName)
@@ -97,10 +97,14 @@ val cargoBuildRelease = tasks.register<Exec>("cargoBuildRelease") {
     )
 }
 
+val cleanGeneratedUniFfiBindings = tasks.register<Delete>("cleanGeneratedUniFfiBindings") {
+    delete(generatedBindings)
+}
+
 val generateUniFfiBindings = tasks.register<Exec>("generateUniFfiBindings") {
     group = "code generation"
     description = "Generates internal Kotlin bindings from the Rust cdylib."
-    dependsOn(cargoBuild)
+    dependsOn(cargoBuild, cleanGeneratedUniFfiBindings)
     inputs.file(nativeLibrary)
     inputs.file("native/uniffi.toml")
     outputs.dir(generatedBindings)
@@ -130,11 +134,15 @@ tasks.named("compileKotlin") {
     dependsOn(generateUniFfiBindings)
 }
 
+tasks.named("sourcesJar") {
+    dependsOn(generateUniFfiBindings)
+}
+
 tasks.test {
     dependsOn(cargoBuild)
     useJUnitPlatform()
     systemProperty(
-        "uniffi.component.java4tycho_native.libraryOverride",
+        "uniffi.component.nekoton_kotlin_native.libraryOverride",
         nativeLibrary.asFile.absolutePath,
     )
     testLogging {
@@ -159,13 +167,13 @@ tasks.assemble {
 
 publishing {
     publications {
-        create<MavenPublication>("java4tycho") {
+        create<MavenPublication>("nekotonKotlin") {
             from(components["java"])
             artifact(nativeJar)
             pom {
-                name = "java4tycho"
-                description = "Java-compatible Kotlin bindings for Tycho and tycho-nekoton"
-                url = "https://github.com/broxus/java4tycho"
+                name = "nekoton-kotlin"
+                description = "Java-compatible Kotlin bindings for Nekoton"
+                url = "https://github.com/broxus/nekoton-kotlin"
                 licenses {
                     license {
                         name = "Apache License 2.0"

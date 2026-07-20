@@ -1,9 +1,9 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
-import com.broxus.tycho.internal.ffi.NativeAddress
-import com.broxus.tycho.internal.ffi.formatAddress
-import com.broxus.tycho.internal.ffi.makeAddress
-import com.broxus.tycho.internal.ffi.parseAddress
+import com.broxus.nekoton.internal.ffi.NativeAddress
+import com.broxus.nekoton.internal.ffi.formatAddress
+import com.broxus.nekoton.internal.ffi.makeAddress
+import com.broxus.nekoton.internal.ffi.parseAddress
 
 class Address private constructor(
     private val value: NativeAddress,

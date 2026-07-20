@@ -1,6 +1,6 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
-import com.broxus.tycho.internal.ffi.NativeKeyPair
+import com.broxus.nekoton.internal.ffi.NativeKeyPair
 
 class KeyPair private constructor(
     internal val native: NativeKeyPair,
@@ -12,7 +12,7 @@ class KeyPair private constructor(
     fun sign(data: ByteArray): ByteArray = NativeCalls.call { native.sign(data) }
 
     fun verify(data: ByteArray, signature: ByteArray): Boolean =
-        Tycho.verify(getPublicKey(), data, signature)
+        Nekoton.verify(getPublicKey(), data, signature)
 
     override fun close() {
         native.close()

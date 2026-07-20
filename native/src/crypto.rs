@@ -66,7 +66,7 @@ mod tests {
     #[test]
     fn deterministic_key_signs_and_verifies() {
         let key_pair = NativeKeyPair::from_secret_key(vec![7; 32]).unwrap();
-        let data = b"java4tycho".to_vec();
+        let data = b"nekoton-kotlin".to_vec();
         let signature = key_pair.sign(data.clone());
 
         assert!(verify_signature(key_pair.public_key(), data.clone(), signature.clone()).unwrap());

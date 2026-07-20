@@ -1,4 +1,4 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
 import java.math.BigInteger
 import kotlin.test.Test
@@ -23,7 +23,7 @@ class PublicApiTest {
         }
 
         KeyPair.fromSecretKey(ByteArray(32) { 7 }).use { keyPair ->
-            val data = "java4tycho".encodeToByteArray()
+            val data = "nekoton-kotlin".encodeToByteArray()
             val signature = keyPair.sign(data)
             assertTrue(keyPair.verify(data, signature))
             assertFalse(keyPair.verify("changed".encodeToByteArray(), signature))

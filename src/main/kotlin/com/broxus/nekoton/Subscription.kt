@@ -1,4 +1,4 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
 import java.math.BigInteger
 import java.time.Duration
@@ -24,7 +24,7 @@ internal object SubscriptionScheduler {
     val executor = Executors.newScheduledThreadPool(
         1,
         ThreadFactory { runnable ->
-            Thread(runnable, "java4tycho-subscriptions").apply { isDaemon = true }
+            Thread(runnable, "nekoton-kotlin-subscriptions").apply { isDaemon = true }
         },
     )
 }

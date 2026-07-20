@@ -1,1 +1,1 @@
-rootProject.name = "java4tycho"
+rootProject.name = "nekoton-kotlin"

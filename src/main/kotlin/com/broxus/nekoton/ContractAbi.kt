@@ -1,9 +1,9 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
-import com.broxus.tycho.internal.ffi.NativeAbiEvent
-import com.broxus.tycho.internal.ffi.NativeAbiFunction
-import com.broxus.tycho.internal.ffi.NativeAbiParameter
-import com.broxus.tycho.internal.ffi.NativeContractAbi
+import com.broxus.nekoton.internal.ffi.NativeAbiEvent
+import com.broxus.nekoton.internal.ffi.NativeAbiFunction
+import com.broxus.nekoton.internal.ffi.NativeAbiParameter
+import com.broxus.nekoton.internal.ffi.NativeContractAbi
 import com.fasterxml.jackson.core.type.TypeReference
 import com.fasterxml.jackson.databind.ObjectMapper
 import java.math.BigInteger
@@ -151,7 +151,7 @@ class ContractAbi private constructor(
             classLoader: ClassLoader = ContractAbi::class.java.classLoader,
         ): ContractAbi {
             val json = classLoader.getResourceAsStream(resource)?.bufferedReader()?.use { it.readText() }
-                ?: throw TychoException("ABI resource not found: $resource")
+                ?: throw NekotonException("ABI resource not found: $resource")
             return fromJson(json)
         }
     }

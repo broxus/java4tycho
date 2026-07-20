@@ -1,9 +1,9 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
-import com.broxus.tycho.internal.ffi.nativeVersion
-import com.broxus.tycho.internal.ffi.verifySignature
+import com.broxus.nekoton.internal.ffi.nativeVersion
+import com.broxus.nekoton.internal.ffi.verifySignature
 
-object Tycho {
+object Nekoton {
     @JvmStatic
     fun version(): String = NativeCalls.call(::nativeVersion)
 

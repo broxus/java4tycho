@@ -1,6 +1,6 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
-import com.broxus.tycho.internal.ffi.NativeCell
+import com.broxus.nekoton.internal.ffi.NativeCell
 
 class Cell internal constructor(
     internal val native: NativeCell,

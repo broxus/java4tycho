@@ -1,4 +1,4 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
 import java.math.BigInteger
 import java.util.Base64
@@ -84,6 +84,6 @@ object AbiValues {
         }
     }
 
-    private fun valueError(expected: String, value: Any?): TychoException =
-        TychoException("Expected ABI $expected, got ${value?.javaClass?.name ?: "null"}")
+    private fun valueError(expected: String, value: Any?): NekotonException =
+        NekotonException("Expected ABI $expected, got ${value?.javaClass?.name ?: "null"}")
 }

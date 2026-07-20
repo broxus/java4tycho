@@ -1,4 +1,4 @@
-package com.broxus.tycho;
+package com.broxus.nekoton;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -18,13 +18,13 @@ final class JavaCompatibilityTest {
         }
 
         try (var keyPair = KeyPair.fromSecretKey(filledSecret())) {
-            var data = "java4tycho".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            var data = "nekoton-kotlin".getBytes(java.nio.charset.StandardCharsets.UTF_8);
             var signature = keyPair.sign(data);
             assertTrue(keyPair.verify(data, signature));
-            assertFalse(Tycho.verify(keyPair.getPublicKey(), new byte[] {1}, signature));
+            assertFalse(Nekoton.verify(keyPair.getPublicKey(), new byte[] {1}, signature));
         }
 
-        assertEquals("0.1.0", Tycho.version());
+        assertEquals("0.1.0", Nekoton.version());
         assertEquals(java.time.Duration.ofSeconds(3), RpcClientOptions.defaults().getRequestTimeout());
     }
 

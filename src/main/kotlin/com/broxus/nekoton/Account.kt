@@ -1,6 +1,6 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
-import com.broxus.tycho.internal.ffi.NativeAccount
+import com.broxus.nekoton.internal.ffi.NativeAccount
 import java.math.BigInteger
 import java.util.Optional
 

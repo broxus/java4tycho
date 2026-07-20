@@ -1,12 +1,12 @@
-package com.broxus.tycho.codegen
+package com.broxus.nekoton.codegen
 
-import com.broxus.tycho.AbiValues
-import com.broxus.tycho.Address
-import com.broxus.tycho.Cell
-import com.broxus.tycho.ContractAbi
-import com.broxus.tycho.EncodedMessage
-import com.broxus.tycho.KeyPair
-import com.broxus.tycho.TychoException
+import com.broxus.nekoton.AbiValues
+import com.broxus.nekoton.Address
+import com.broxus.nekoton.Cell
+import com.broxus.nekoton.ContractAbi
+import com.broxus.nekoton.EncodedMessage
+import com.broxus.nekoton.KeyPair
+import com.broxus.nekoton.NekotonException
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.palantir.javapoet.ArrayTypeName
@@ -219,13 +219,13 @@ object ContractWrapperGenerator {
     }.also { fields ->
         val duplicate = fields.groupBy(AbiField::javaName).entries.firstOrNull { it.value.size > 1 }
         if (duplicate != null) {
-            throw TychoException("ABI fields produce duplicate Java name: ${duplicate.key}")
+            throw NekotonException("ABI fields produce duplicate Java name: ${duplicate.key}")
         }
     }
 
     private fun requiredText(node: JsonNode, field: String): String =
         node.path(field).takeIf(JsonNode::isTextual)?.asText()
-            ?: throw TychoException("ABI entry is missing string field '$field'")
+            ?: throw NekotonException("ABI entry is missing string field '$field'")
 
     private fun validateConfig(config: GeneratorConfig) {
         require(config.packageName.split('.').all(::isJavaIdentifier)) {
@@ -236,7 +236,7 @@ object ContractWrapperGenerator {
 
     private fun requireGeneratedName(names: MutableSet<String>, name: String, abiName: String) {
         if (!names.add(name.lowercase(Locale.ROOT))) {
-            throw TychoException("ABI name '$abiName' collides after Java name conversion")
+            throw NekotonException("ABI name '$abiName' collides after Java name conversion")
         }
     }
 

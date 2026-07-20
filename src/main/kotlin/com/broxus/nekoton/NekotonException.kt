@@ -1,6 +1,6 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
-class TychoException @JvmOverloads constructor(
+class NekotonException @JvmOverloads constructor(
     message: String,
     cause: Throwable? = null,
 ) : RuntimeException(message, cause)

@@ -1,7 +1,7 @@
-package com.broxus.tycho.codegen
+package com.broxus.nekoton.codegen
 
-import com.broxus.tycho.ContractAbi
-import com.broxus.tycho.PublicApiTest
+import com.broxus.nekoton.ContractAbi
+import com.broxus.nekoton.PublicApiTest
 import java.nio.file.Files
 import javax.tools.ToolProvider
 import kotlin.io.path.readText
@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
 class ContractWrapperGeneratorTest {
     @Test
     fun emitsCompilableJavaRecordsAndMethods() {
-        val directory = Files.createTempDirectory("java4tycho-generator-test-")
+        val directory = Files.createTempDirectory("nekoton-kotlin-generator-test-")
         ContractAbi.fromJson(PublicApiTest.TEST_ABI).use { abi ->
             val source = ContractWrapperGenerator.generate(
                 abi,

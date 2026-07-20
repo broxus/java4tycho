@@ -1,10 +1,10 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
-import com.broxus.tycho.internal.ffi.NativeBlockchainConfig
-import com.broxus.tycho.internal.ffi.NativeContractState
-import com.broxus.tycho.internal.ffi.NativeContractStateKind
-import com.broxus.tycho.internal.ffi.NativeRpcClient
-import com.broxus.tycho.internal.ffi.NativeTransportOptions
+import com.broxus.nekoton.internal.ffi.NativeBlockchainConfig
+import com.broxus.nekoton.internal.ffi.NativeContractState
+import com.broxus.nekoton.internal.ffi.NativeContractStateKind
+import com.broxus.nekoton.internal.ffi.NativeRpcClient
+import com.broxus.nekoton.internal.ffi.NativeTransportOptions
 import java.math.BigInteger
 import java.time.Duration
 import java.time.Instant

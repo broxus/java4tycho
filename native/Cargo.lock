@@ -962,27 +962,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
-name = "java4tycho-native"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "base64",
- "ed25519-dalek",
- "futures-util",
- "hex",
- "nekoton-core",
- "nekoton-transport",
- "rand 0.8.7",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tycho-types",
- "uniffi",
- "url",
-]
-
-[[package]]
 name = "js-sys"
 version = "0.3.103"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1083,6 +1062,27 @@ dependencies = [
  "tycho-executor",
  "tycho-types",
  "tycho-vm",
+]
+
+[[package]]
+name = "nekoton-kotlin-native"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "base64",
+ "ed25519-dalek",
+ "futures-util",
+ "hex",
+ "nekoton-core",
+ "nekoton-transport",
+ "rand 0.8.7",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tycho-types",
+ "uniffi",
+ "url",
 ]
 
 [[package]]

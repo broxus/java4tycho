@@ -1,6 +1,6 @@
-package com.broxus.tycho
+package com.broxus.nekoton
 
-import com.broxus.tycho.internal.ffi.NativeTransaction
+import com.broxus.nekoton.internal.ffi.NativeTransaction
 import java.math.BigInteger
 import java.time.Instant
 import java.util.Optional
