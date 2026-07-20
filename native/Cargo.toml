@@ -1,0 +1,31 @@
+[package]
+name = "java4tycho-native"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "Apache-2.0"
+repository = "https://github.com/broxus/java4tycho"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+
+[dependencies]
+anyhow = "1.0.104"
+base64 = "0.22.1"
+ed25519-dalek = { version = "2.2", features = ["rand_core"] }
+futures-util = "0.3.33"
+hex = "0.4.3"
+nekoton-core = { git = "https://github.com/broxus/tycho-nekoton", rev = "3cd45234081962f459644ff1aa729c7e993510f6", version = "0.0.2" }
+nekoton-transport = { git = "https://github.com/broxus/tycho-nekoton", rev = "3cd45234081962f459644ff1aa729c7e993510f6", version = "0.0.2" }
+rand = "0.8"
+serde = "1.0.229"
+serde_json = "1.0.151"
+thiserror = "2.0.19"
+tokio = { version = "1.53.0", features = ["rt-multi-thread", "time"] }
+tycho-types = { version = "0.3.5", features = ["abi", "tycho"] }
+uniffi = { version = "0.32", features = ["cli"] }
+url = "2.5.8"
