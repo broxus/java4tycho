@@ -1,7 +1,7 @@
 package com.broxus.nekoton.codegen
 
 import com.broxus.nekoton.ContractAbi
-import com.broxus.nekoton.PublicApiTest
+import com.broxus.nekoton.NekotonModelsTest
 import java.nio.file.Files
 import javax.tools.ToolProvider
 import kotlin.io.path.readText
@@ -13,7 +13,7 @@ class ContractWrapperGeneratorTest {
     @Test
     fun emitsCompilableJavaRecordsAndMethods() {
         val directory = Files.createTempDirectory("nekoton-kotlin-generator-test-")
-        ContractAbi.fromJson(PublicApiTest.TEST_ABI).use { abi ->
+        ContractAbi.fromJson(NekotonModelsTest.TEST_ABI).use { abi ->
             val source = ContractWrapperGenerator.generate(
                 abi,
                 GeneratorConfig("com.example.contracts", "TokenContract", directory),

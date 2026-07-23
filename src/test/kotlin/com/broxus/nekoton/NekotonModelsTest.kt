@@ -7,7 +7,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class PublicApiTest {
+class NekotonModelsTest {
     @Test
     fun addressCellAndCryptoRoundtrip() {
         val address = Address.of(0, ByteArray(32))
