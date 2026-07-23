@@ -148,6 +148,7 @@ tasks.test {
     testLogging {
         exceptionFormat = TestExceptionFormat.FULL
         events("failed", "skipped")
+        showStandardStreams = true
     }
 }
 
